@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+SQLAlchemy
+python-dotenv
+pwdlib[argon2]
+PyJWT
+email-validator
+google-genai
+httpx2
+websockets>=14.0
+livekit-api==1.0.5
