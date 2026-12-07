@@ -1,0 +1,26 @@
+{
+  "note": "Pinned source releases for scripts/build_symptom_kb.py. Hashes are of the exact bytes the current builder was verified against; a hash mismatch aborts the build rather than silently ingesting a different release.",
+  "license_note": "HPO is CC BY 4.0. Attribution is required wherever the built knowledge base is redistributed or displayed.",
+  "sources": [
+    {
+      "id": "hpo",
+      "title": "Human Phenotype Ontology",
+      "url": "https://purl.obolibrary.org/obo/hp/releases/2026-09-01/hp.json",
+      "version": "2026-09-01",
+      "retrieved_at": "2026-12-07",
+      "sha256": "a7b3a012e7b4007a35a7cf8da35f2373b54cc16907f80d13d62470d31f833501",
+      "license": "CC-BY-4.0",
+      "provides": "phenotype term labels"
+    },
+    {
+      "id": "hpo-annotations",
+      "title": "HPO disease annotations (phenotype.hpoa)",
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/phenotype.hpoa",
+      "version": "2026-09-02",
+      "retrieved_at": "2026-12-07",
+      "sha256": "e89aa39c8f97bf5a52c5d160f9250a603681d630ade8ec2679d84ac5aece1f72",
+      "license": "CC-BY-4.0",
+      "provides": "disease to phenotype links, frequency, PubMed references"
+    }
+  ]
+}

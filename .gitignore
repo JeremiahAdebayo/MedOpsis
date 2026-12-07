@@ -6,3 +6,9 @@ __pycache__/
 !.env.example
 .test-output/
 .superpowers/
+
+# Generated knowledge base data: rebuilt from pinned sources by
+# scripts/build_symptom_kb.py, never committed (tens of MB, changes every rebuild).
+.kb-cache/
+ai_services/medical_knowledge/symptom_kb.json
+
