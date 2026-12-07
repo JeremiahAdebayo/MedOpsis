@@ -19,6 +19,10 @@ def test_loads_approved_synthetic_kb(base):
     assert base.search("fever").status == "answered"
 
 
+def test_accepts_a_string_path():
+    assert kb.load_knowledge_base(str(FIXTURE)).search("fever").status == "answered"
+
+
 def test_evidence_quote_is_verbatim_in_its_passage(base):
     raw = json.loads(FIXTURE.read_text(encoding="utf-8"))
     passages = {}

@@ -360,7 +360,8 @@ def kb_path() -> Path:
     return Path(os.environ.get("MEDOPSIS_SYMPTOM_KB", str(DEFAULT_KB_PATH)))
 
 
-def load_knowledge_base(path: Path) -> KnowledgeBase:
+def load_knowledge_base(path: Path | str) -> KnowledgeBase:
+    path = Path(path)
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
