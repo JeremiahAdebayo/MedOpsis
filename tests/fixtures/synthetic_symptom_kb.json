@@ -1,0 +1,30 @@
+{
+  "version": "synthetic-software-test-v1",
+  "approval_status": "approved",
+  "reviewed_by": "Synthetic software fixture, NOT an actual clinical review",
+  "reviewed_at": "2026-12-07",
+  "sources": [
+    {"id": "kb-src-1", "title": "Synthetic software reference, not medical content", "url": "https://example.invalid/kb-src-1", "license": "CC0-1.0", "language": "en"},
+    {"id": "kb-src-2", "title": "Synthetic software urgent reference, not medical content", "url": "https://example.invalid/kb-src-2", "license": "CC0-1.0", "language": "en"}
+  ],
+  "conditions": [
+    {"id": "cond-fever", "name": "Synthetic Fever Syndrome"},
+    {"id": "cond-malaria", "name": "Synthetic Malaria-like Illness"},
+    {"id": "cond-urgent", "name": "Synthetic Urgent Respiratory Condition"}
+  ],
+  "symptoms": [
+    {"id": "sym-fever", "label": "fever", "language": "en", "synonyms": ["fever", "pyrexia"]},
+    {"id": "sym-headache", "label": "headache", "language": "en", "synonyms": ["headache", "head pain"]},
+    {"id": "sym-vomit", "label": "vomiting", "language": "en", "synonyms": ["vomiting", "throwing up"]},
+    {"id": "sym-breath", "label": "shortness of breath", "language": "en", "synonyms": ["shortness of breath", "can't breathe"]},
+    {"id": "sym-ife-yo", "label": "ife", "language": "yo", "synonyms": ["ife", "iree"]}
+  ],
+  "associations": [
+    {"condition_id": "cond-fever", "symptom_id": "sym-fever", "evidence_quote": "Fever is a common symptom", "evidence_text": "Fever is a common symptom and can have many causes.", "source_id": "kb-src-1", "strength": 0.8, "red_flag": false},
+    {"condition_id": "cond-fever", "symptom_id": "sym-headache", "evidence_quote": "Headache often accompanies fever", "evidence_text": "Headache often accompanies fever, though the cause varies.", "source_id": "kb-src-1", "strength": 0.5, "red_flag": false},
+    {"condition_id": "cond-malaria", "symptom_id": "sym-fever", "evidence_quote": "Malaria can present with fever and chills", "evidence_text": "Malaria can present with fever and chills, especially after travel.", "source_id": "kb-src-1", "strength": 0.7, "red_flag": false},
+    {"condition_id": "cond-malaria", "symptom_id": "sym-vomit", "evidence_quote": "Vomiting may occur", "evidence_text": "Vomiting may occur in some cases.", "source_id": "kb-src-1", "strength": 0.4, "red_flag": false},
+    {"condition_id": "cond-urgent", "symptom_id": "sym-breath", "evidence_quote": "Shortness of breath can be an urgent sign", "evidence_text": "Shortness of breath can be an urgent sign and requires prompt evaluation.", "source_id": "kb-src-2", "strength": 0.9, "red_flag": true, "urgent_guidance": "Seek urgent care now."},
+    {"condition_id": "cond-fever", "symptom_id": "sym-ife-yo", "evidence_quote": "ife is a synthetic keyword for this software test", "evidence_text": "ife is a synthetic keyword for this software test and is not a validated translation.", "source_id": "kb-src-1", "strength": 0.6, "red_flag": false}
+  ]
+}

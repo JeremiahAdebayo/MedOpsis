@@ -1,10 +1,10 @@
 import json
-from typing import Annotated
+from typing import Annotated, Literal
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictStr, ValidationError
 from starlette.concurrency import run_in_threadpool
-from ai_services.chat import auth, knowledge, provider
+from ai_services.chat import auth, kb as kb_module, knowledge, provider
 from ai_services.chat.models import ChatRequest, nonblank
 
 app = FastAPI(title="MedOpsis text chat", debug=False)
@@ -22,6 +22,12 @@ class ChatResponse(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     answer: Annotated[StrictStr, Field(min_length=1, max_length=8000), AfterValidator(nonblank)]
     references: list[PublicReference] = Field(max_length=8)
+
+
+class SymptomRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    language: Literal["en", "yo", "ig", "ha"]
+    symptoms: Annotated[StrictStr, Field(min_length=1, max_length=2000), AfterValidator(nonblank)]
 
 
 def require_user(credentials: HTTPAuthorizationCredentials | None = Depends(security)) -> str:
@@ -53,3 +59,12 @@ async def chat(request: Request, user: str = Depends(require_user)):
         raise HTTPException(413 if oversized else 422, detail={"code": "content_too_large" if oversized else "invalid_request", "message": "Conversation content exceeds the limit." if oversized else "The request fields are invalid."}) from None
     pack = knowledge.load_knowledge()
     return await run_in_threadpool(provider.generate_reply, payload, pack)
+
+
+@app.post("/symptoms/differential")
+def symptoms_differential(payload: SymptomRequest):
+    try:
+        base = kb_module.get_knowledge_base()
+    except kb_module.KnowledgeBaseError:
+        raise HTTPException(503, detail={"code": "kb_unavailable", "message": "The approved symptom knowledge base is not available."}) from None
+    return base.search(payload.symptoms, payload.language).to_dict()
